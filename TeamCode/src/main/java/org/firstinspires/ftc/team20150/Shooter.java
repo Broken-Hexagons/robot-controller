@@ -7,6 +7,7 @@ import android.annotation.SuppressLint;
 import androidx.annotation.NonNull;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
@@ -56,6 +57,7 @@ public class Shooter {
 
     private final double speedIncrement = 0.01;
     private SpeedMode currentMode;
+    private double gatekeeperSpeed = 0.9;
 
 
     /**
@@ -76,8 +78,8 @@ public class Shooter {
         flyWheel.setPower(currentSpeed);
         telemetry.addData(flywheelCaption, "Happy");
 
-        gateKeeper = hardwareMap.get(DcMotor.class,"GATEKEEPER");
-        gateKeeper.setDirection(DcMotor.Direction.REVERSE);
+        gateKeeper = hardwareMap.get(DcMotorEx.class,"GATEKEEPER");
+        gateKeeper.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         closeGatekeeper();
 
         telemetry.addData(gatekeeperCaption, "Happy");
@@ -210,7 +212,7 @@ public class Shooter {
      * Opens the gatekeeper servo to release the artifacts for shooting.
      */
     public void openGatekeeper(){
-       gateKeeper.setPower(0.7);
+        ((DcMotorEx) gateKeeper).setVelocity(1500);
 
     }
 
@@ -218,7 +220,7 @@ public class Shooter {
      * Closes the gatekeeper servo to store or block artifacts.
      */
     public void closeGatekeeper(){
-        gateKeeper.setPower(0.0);
+        ((DcMotorEx) gateKeeper).setVelocity(0);
 
     }
 
