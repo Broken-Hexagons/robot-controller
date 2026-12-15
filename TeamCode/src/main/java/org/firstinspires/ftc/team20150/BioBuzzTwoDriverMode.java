@@ -33,10 +33,7 @@ public class BioBuzzTwoDriverMode extends BaseTeleOpMode {
     public void loop(){
         super.loop();
 
-        //Emergency stop
-        if(gamepad1.squareWasPressed()){
-            this.stop();
-        }
+
 
         // Shoot
         if(gamepad2.crossWasPressed()){
